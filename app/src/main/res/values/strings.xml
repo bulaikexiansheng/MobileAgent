@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">MobileAgent</string>
+    <string name="accessibility_service_label">mobile_agent_accessibility_service</string>
+    <string name="app_accessibility_description">无障碍服务的描述</string>
+
+</resources>
