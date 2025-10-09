@@ -1,24 +1,16 @@
-package com.example.mobileagent.ui.abs
+package com.example.mobileagent.MainPane.abs
 
-import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
-import android.os.Looper
-import android.os.Message
 import android.provider.Settings
 import android.util.Log
 import android.view.View.OnClickListener
 import android.view.accessibility.AccessibilityManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.viewbinding.ViewBinding
-import com.example.mobileagent.Interact.SnapShot
-import com.example.mobileagent.ui.MainActivity
-import com.example.mobileagent.ui.MainActivity.Companion.SHOW_IMAGE
-import java.lang.ref.WeakReference
 
 abstract class AbsBaseActivity<VB: ViewBinding> : AppCompatActivity(), OnClickListener {
     companion object{

@@ -3,7 +3,9 @@ package com.example.mobileagent.Agent
 import android.util.Log
 import com.example.mobileagent.Agent.abs.Agent
 import com.example.mobileagent.Model.AgentModel
+import com.example.mobileagent.Model.BackendModel
 import com.example.mobileagent.Model.ModelType
+import com.example.mobileagent.Model.ModelUtils
 import com.example.mobileagent.Protocol.Communication.C2SRequest
 import com.example.mobileagent.Protocol.Communication.CommunicationConstants
 import com.example.mobileagent.Protocol.Communication.RetrofitClient
@@ -17,13 +19,7 @@ class CloudAgent: Agent() {
         const val TAG = "CloudAgent"
     }
 
-    override suspend fun loadAgentModel(targetModel: AgentModel) {
-        val requestCode = CommunicationConstants.LOAD_MODEL
-        val requestContent = CommunicationConstants.getRequestContent(requestCode)
-        val request = C2SRequest(
-            requestCode, requestContent, targetModel.toModelConfig()
-        )
-        Log.d(TAG, "loadAgentModel: ${Json.encodeToString(request)}")
-        RetrofitClient.modelApiService.loadBackendModel(request)
+    override suspend fun loadAgentModel(targetModel: AgentModel): Boolean{
+        return ModelUtils.loadBackendModel(targetModel as? BackendModel)
     }
 }

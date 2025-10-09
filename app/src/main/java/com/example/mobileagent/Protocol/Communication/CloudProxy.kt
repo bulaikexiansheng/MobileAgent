@@ -14,7 +14,7 @@ data class ModelConfig(
 
 @Serializable
 data class C2SRequest(
-    @SerialName("request_code") val requestCode: Int,
+    @SerialName("request_code") val requestCode: String,
     @SerialName("request_content") val requestContent: String,
     @SerialName("model_config") val modelConfig: ModelConfig? = null
 )

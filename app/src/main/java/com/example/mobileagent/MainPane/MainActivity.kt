@@ -1,4 +1,4 @@
-package com.example.mobileagent.ui
+package com.example.mobileagent.MainPane
 
 import android.os.Build
 import android.os.Bundle
@@ -7,14 +7,20 @@ import android.os.Looper
 import android.os.Message
 import android.util.Log
 import android.view.View
+import android.widget.Toast
 import androidx.annotation.RequiresApi
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.mobileagent.Agent.CloudAgent
 import com.example.mobileagent.Agent.abs.Agent
 import com.example.mobileagent.Interact.SnapShot
 import com.example.mobileagent.R
 import com.example.mobileagent.databinding.ActivityMainBinding
-import com.example.mobileagent.ui.abs.AbsBaseActivity
+import com.example.mobileagent.MainPane.abs.AbsBaseActivity
+import com.example.mobileagent.MainPane.ui.ModelList.ModelItem
+import com.example.mobileagent.MainPane.ui.ModelList.ModelListAdapter
+import com.example.mobileagent.Utils.ToastUtils
 import kotlinx.coroutines.launch
 import java.lang.ref.WeakReference
 
@@ -23,6 +29,8 @@ class MainActivity : AbsBaseActivity<ActivityMainBinding>() {
     companion object{
         const val SHOW_IMAGE = 1
     }
+
+    private lateinit var modelListAdapter: ModelListAdapter
 
     class MainHandler(activity: MainActivity) : Handler(Looper.getMainLooper()) {
         private val activityRef = WeakReference(activity)
@@ -58,6 +66,26 @@ class MainActivity : AbsBaseActivity<ActivityMainBinding>() {
             screenSnapBtn.setOnClickListener(this@MainActivity)
             dataSendBtn.setOnClickListener(this@MainActivity)
         }
+        setupModelList()
+    }
+
+    private fun setupModelList(){
+        viewBinding.apply {
+            modelListRv.layoutManager = LinearLayoutManager(this@MainActivity)
+            modelListAdapter = ModelListAdapter{ item ->
+                ToastUtils.displayShortText(this@MainActivity, "点击了： ${item.title}")
+            }
+            modelListRv.adapter = modelListAdapter
+        }
+        loadTestData()
+    }
+
+    private fun loadTestData(){
+        val items = listOf(
+            ModelItem(1, "llama-2-7b", "这是第1个模型", AppCompatResources.getDrawable(this, R.drawable.ic_launcher_background)),
+            ModelItem(2, "deepseek", "这是第2个模型", AppCompatResources.getDrawable(this, R.drawable.ic_launcher_background))
+        )
+        modelListAdapter.submitList(items)
     }
 
     @RequiresApi(Build.VERSION_CODES.R)

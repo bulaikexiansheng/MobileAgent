@@ -6,13 +6,12 @@ import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Build
-import android.os.Message
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import androidx.annotation.RequiresApi
 import com.example.mobileagent.Interact.SnapShot
-import com.example.mobileagent.ui.MainActivity
-import com.example.mobileagent.ui.abs.AbsBaseActivity
+import com.example.mobileagent.MainPane.MainActivity
+import com.example.mobileagent.MainPane.abs.AbsBaseActivity
 
 
 class WenAccessibilityService: AccessibilityService() {
